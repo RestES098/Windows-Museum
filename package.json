@@ -5,6 +5,11 @@
   "description": "Windows Museum · Collector's Edition — An interactive, zero-asset museum of 9 Windows eras (1985–2026) with WebGL2 shaders, procedural Web Audio DSP, shared C:–G: VFS, 14 historical websites, and bilingual EN/FA support.",
   "author": "Hossein Eslami",
   "license": "MIT",
+  "homepage": "https://windows-museum-ce.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RestES098/Windows-Museum.git"
+  },
   "keywords": [
     "windows",
     "operating-system",

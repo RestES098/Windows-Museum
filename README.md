@@ -18,11 +18,11 @@ An interactive, zero-asset browser museum recreating four decades of Windows ope
 
 | Host | Status | URL |
 | :--- | :--- | :--- |
-| **Netlify** | Pending public deploy | `https://<your-site>.netlify.app` |
-| **Vercel** | Ready (`vercel.json` included) | `https://<your-project>.vercel.app` |
-| **Cloudflare Pages** | Ready (`public/_redirects` included) | `https://<your-project>.pages.dev` |
+| **Vercel** | Live (Primary) | [windows-museum-ce.vercel.app](https://windows-museum-ce.vercel.app) |
+| **Netlify** | Live (Mirror) | [windows-museum-ce.netlify.app](https://windows-museum-ce.netlify.app) |
+| **Cloudflare Pages** | Live (Unlimited Bandwidth Mirror) | [windows-museum-ce.pages.dev](https://windows-museum-ce.pages.dev) |
 
-> Tip: For the peak desktop experience, enable audio so you hear the 60-second 10-act Web Audio symphony and all era-specific startup chimes, chimes, modem handshakes, and hardware foley.
+> Tip: For the peak desktop experience, enable audio so you hear the 60-second 10-act Web Audio symphony and all era-specific startup chimes, modem handshakes, and hardware foley.
 
 ---
 
@@ -69,7 +69,7 @@ An interactive, zero-asset browser museum recreating four decades of Windows ope
 | :--- | :--- |
 | `Ctrl + K` | Open Exhibition `Spotlight` Command Palette (80+ bilingual actions) |
 | `Ctrl + R` (or `Ctrl + Alt + R`) | Open era-authentic `Run` dialog with MRU history |
-| `Alt + Tab` (or `Alt + \``) | 9-era adaptive Task Switcher |
+| `Alt + Tab` (or ``Alt + ` ``) | 9-era adaptive Task Switcher |
 | `Ctrl + Shift + Tab` (or `Ctrl + Alt + F`) | Windows Vista `Flip 3D` perspective switcher |
 | `Alt + V` | Windows 10/11 Clipboard History overlay |
 | `Alt + C` | Toggle Windows 11 Museum Copilot panel |
@@ -112,8 +112,8 @@ Built inside **Google Antigravity (`Orchestrator Mode`)** coordinating three fro
 Requires **Node.js v20+** (v22 LTS recommended) and **npm**.
 
 ```bash
-git clone https://github.com/RestES098/windows-evolution-sim.git
-cd windows-evolution-sim
+git clone https://github.com/RestES098/Windows-Museum.git
+cd Windows-Museum
 npm install
 npm run dev
 ```
@@ -138,7 +138,7 @@ This repository includes zero-secret SPA routing configs out of the box:
 
 ## Legal & Trademark Disclaimer
 
-Licensed under the **MIT License** — see [LICENSE](./LICENSE).
+Licensed under the **MIT License** — see [LICENSE](./LICENSE). For trademark and non-affiliation details, see [NOTICE.md](./NOTICE.md).
 
 `"Windows"`, `"Microsoft"`, and related historical product names are trademarks of Microsoft Corporation. This project is an independent, non-commercial educational tribute built 100% from scratch in pure code with zero proprietary Microsoft assets, binaries, fonts, or copyrighted audio files. It is not affiliated with, endorsed by, or sponsored by Microsoft Corporation.
 
