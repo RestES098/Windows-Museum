@@ -1,0 +1,28 @@
+import { EraTokens } from '../win1/tokens';
+
+export const win11Tokens: EraTokens = {
+  '--desktop-bg': 'radial-gradient(circle at 50% 45%, #9AC2F2 0%, #3E84DB 45%, #0A4FB8 100%)',
+  '--desktop-fg': '#FFFFFF',
+  '--font': '"Segoe UI Variable", "Segoe UI", sans-serif',
+  '--font-size': '13px',
+  '--frame-bg': 'rgba(243, 243, 243, 0.94)',
+  '--frame-fg': '#1F2937',
+  '--frame-border': '1px solid rgba(0,0,0,0.12)',
+  '--radius': '10px',
+  '--shadow': '0 8px 32px rgba(0,0,0,0.28)',
+  '--title-active-bg': 'rgba(243, 243, 243, 0.96)',
+  '--title-active-fg': '#111827',
+  '--title-inactive-bg': 'rgba(235, 235, 235, 0.88)',
+  '--title-inactive-fg': '#6B7280',
+  '--taskbar-bg': 'rgba(243, 243, 243, 0.82)',
+  '--taskbar-fg': '#111827',
+  '--accent': '#0067C0',
+  '--glass-blur': 'blur(24px)',
+  '--menu-bg': 'rgba(249, 249, 249, 0.96)',
+  '--menu-fg': '#111827',
+  '--menu-hover-bg': 'rgba(0, 103, 192, 0.12)',
+  '--menu-hover-fg': '#111827',
+  '--button-bg': '#FFFFFF',
+  '--button-fg': '#1F2937',
+  '--button-border': '1px solid rgba(0,0,0,0.14)',
+};

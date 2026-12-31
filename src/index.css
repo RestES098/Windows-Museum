@@ -1,0 +1,340 @@
+@import "tailwindcss" source("./");
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sim-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--desktop-bg);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  color: var(--frame-fg);
+}
+
+.wm-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--frame-bg);
+  color: var(--frame-fg);
+  border: var(--frame-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.wm-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 6px;
+  flex-shrink: 0;
+  cursor: default;
+  background: var(--title-inactive-bg);
+  color: var(--title-inactive-fg);
+}
+
+.wm-window[data-active="true"] .wm-titlebar {
+  background: var(--title-active-bg);
+  color: var(--title-active-fg);
+}
+
+[data-era="xp"] .wm-window[data-active="false"] .wm-titlebar {
+  filter: saturate(0.55) brightness(1.08);
+}
+
+[data-era="vista"] .wm-window[data-active="false"] .wm-titlebar,
+[data-era="7"] .wm-window[data-active="false"] .wm-titlebar {
+  opacity: 0.72;
+}
+
+[data-era="10"] .wm-window[data-active="false"] {
+  border-color: rgba(148, 163, 184, 0.55);
+}
+
+.wm-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--frame-bg);
+  color: var(--frame-fg);
+}
+
+/* Vista and 7 keep an inner opaque-ish client area inside glass frames */
+[data-era="vista"] .wm-window,
+[data-era="7"] .wm-window {
+  border: 1px solid rgba(15, 23, 42, 0.55);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+[data-era="vista"] .wm-body,
+[data-era="7"] .wm-body {
+  background: rgba(255, 255, 255, 0.94);
+  margin: 0 4px 4px 4px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+
+/* Windows XP Luna rounded top corners + vertical specular sheen */
+[data-era="xp"] .wm-window {
+  border-radius: 8px 8px 3px 3px;
+}
+[data-era="xp"] .wm-window[data-active="true"] .wm-titlebar {
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45);
+}
+
+/* Windows 8 & 10 sharp borders */
+[data-era="8"] .wm-window {
+  border-radius: 0px;
+}
+[data-era="10"] .wm-window {
+  border-radius: 0px;
+  border: 1px solid var(--accent);
+}
+
+/* Windows 11 Fluent 2 Mica rounded corners & deep ambient shadow */
+[data-era="11"] .wm-window {
+  border-radius: 12px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+[data-era="11"] .wm-window[data-active="true"] {
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(56, 189, 248, 0.22);
+}
+
+/* Windows 7 diagonal Aero Glass specular sheen */
+[data-era="vista"] .wm-window::before,
+[data-era="7"] .wm-window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.1) 0px,
+    rgba(255, 255, 255, 0.1) 28px,
+    rgba(255, 255, 255, 0) 28px,
+    rgba(255, 255, 255, 0) 70px
+  );
+}
+
+/* Windows 95 chiseled 3D double-bevel frame */
+[data-era="95"] .wm-window {
+  border-top: 1px solid #dfdfdf;
+  border-left: 1px solid #dfdfdf;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  padding: 2px;
+}
+
+/* Windows 7 / Vista Aero Peek transparent glass wireframe */
+.wm-window[data-peek-wireframe="true"] {
+  background: rgba(155, 215, 255, 0.1) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 0 18px rgba(186, 230, 253, 0.35), inset 0 0 12px rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(2px) !important;
+  opacity: 0.18;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+.wm-window[data-peek-wireframe="true"] .wm-titlebar,
+.wm-window[data-peek-wireframe="true"] .wm-body {
+  opacity: 0.08;
+}
+
+@keyframes win-enter-classic {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes win-enter-aero {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes win-enter-fluent {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+[data-era="1.0"] .wm-window,
+[data-era="3.1"] .wm-window,
+[data-era="95"] .wm-window,
+[data-era="xp"] .wm-window {
+  animation: win-enter-classic 140ms ease-out;
+}
+[data-era="vista"] .wm-window,
+[data-era="7"] .wm-window {
+  animation: win-enter-aero 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+[data-era="8"] .wm-window,
+[data-era="10"] .wm-window,
+[data-era="11"] .wm-window {
+  animation: win-enter-fluent 160ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-window { animation: none !important; }
+}
+
+.win-btn {
+  background: var(--button-bg);
+  color: var(--button-fg);
+  border: var(--button-border);
+  padding: 2px 10px;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.win-btn:hover {
+  filter: brightness(0.96);
+}
+
+.win-btn:active {
+  filter: brightness(0.9);
+}
+
+.win-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[data-era="1.0"] .win-btn:focus-visible,
+[data-era="3.1"] .win-btn:focus-visible,
+[data-era="95"] .win-btn:focus-visible,
+[data-era="xp"] .win-btn:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+[data-era="95"] .win-btn {
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+
+[data-era="95"] .win-btn:active:not(:disabled) {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.win-menu {
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+  border: var(--frame-border);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.win-menu-item:hover:not([data-disabled="true"]) {
+  background: var(--menu-hover-bg);
+  color: var(--menu-hover-fg);
+}
+
+body.xray .wm-window {
+  outline: 1.5px dashed #22d3ee !important;
+  outline-offset: 2px;
+}
+
+/* Aero Basic fallback when EnableAeroGlass=0 or Safe Mode is active */
+.sim-screen[data-aero-glass="false"][data-era="vista"] .wm-window,
+.sim-screen[data-aero-glass="false"][data-era="7"] .wm-window {
+  background: #b9d1ea;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.sim-screen[data-aero-glass="false"][data-era="7"] .wm-window::before {
+  display: none;
+}
+
+/* Authentic CRT Electromagnetic Degauss Wobble & RGB Aberration Pulse */
+@keyframes crtDegaussWobble {
+  0% {
+    transform: scale(1) skewX(0deg);
+    filter: none;
+  }
+  12% {
+    transform: scale(1.028, 0.965) skewX(3.2deg) translateX(-7px);
+    filter: hue-rotate(75deg) saturate(2.6) contrast(1.35) drop-shadow(-5px 0 0 rgba(255, 0, 80, 0.7)) drop-shadow(5px 0 0 rgba(0, 240, 255, 0.7));
+  }
+  28% {
+    transform: scale(0.978, 1.024) skewX(-2.6deg) translateX(6px);
+    filter: hue-rotate(-65deg) saturate(2.3) contrast(1.25) drop-shadow(4px 0 0 rgba(255, 0, 80, 0.55)) drop-shadow(-4px 0 0 rgba(0, 240, 255, 0.55));
+  }
+  46% {
+    transform: scale(1.014, 0.988) skewX(1.5deg) translateX(-4px);
+    filter: hue-rotate(35deg) saturate(1.7) contrast(1.12);
+  }
+  66% {
+    transform: scale(0.992, 1.008) skewX(-0.8deg) translateX(2px);
+    filter: hue-rotate(-18deg) saturate(1.25);
+  }
+  84% {
+    transform: scale(1.004, 0.997) skewX(0.3deg);
+    filter: hue-rotate(6deg);
+  }
+  100% {
+    transform: scale(1) skewX(0deg);
+    filter: none;
+  }
+}
+
+.sim-screen[data-degaussing="true"] {
+  animation: crtDegaussWobble 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Phase 4B-10: Cross-Browser Mobile Safe-Area & Viewport Height Armor */
+:root {
+  --app-dvh: 100vh;
+}
+@supports (height: 100dvh) {
+  :root {
+    --app-dvh: 100dvh;
+  }
+}
+
+.sim-screen-desktop-lock {
+  height: var(--app-dvh, 100dvh);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+.mobile-companion-scroll {
+  height: var(--app-dvh, 100dvh);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent duplicate marquee overlay when era-authentic DesktopSelectionBox is active */
+.sim-screen[data-lasso-active="true"] [data-testid="desktop-canvas"] > .fixed.pointer-events-none {
+  opacity: 0 !important;
+}

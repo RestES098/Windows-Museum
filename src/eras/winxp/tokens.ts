@@ -1,0 +1,28 @@
+import { EraTokens } from '../win1/tokens';
+
+export const winxpTokens: EraTokens = {
+  '--desktop-bg': 'linear-gradient(180deg, #3a7bd5 0%, #7fb4f0 55%, #4f9a2f 56%, #2f6b1c 100%)',
+  '--desktop-fg': '#FFFFFF',
+  '--font': 'Tahoma, "Franklin Gothic Medium", sans-serif',
+  '--font-size': '11px',
+  '--frame-bg': '#ECE9D8',
+  '--frame-fg': '#000000',
+  '--frame-border': '3px solid #0054E3',
+  '--radius': '8px 8px 0 0',
+  '--shadow': '2px 6px 14px rgba(0,0,0,0.35)',
+  '--title-active-bg': 'linear-gradient(180deg, #2B84FF 0%, #0054E3 45%, #0046C7 100%)',
+  '--title-active-fg': '#FFFFFF',
+  '--title-inactive-bg': 'linear-gradient(180deg, #9DB9EB 0%, #7B96C9 100%)',
+  '--title-inactive-fg': '#E5ECF9',
+  '--taskbar-bg': 'linear-gradient(180deg, #3168D5 0%, #245EDC 20%, #1941A5 100%)',
+  '--taskbar-fg': '#FFFFFF',
+  '--accent': '#0054E3',
+  '--glass-blur': 'none',
+  '--menu-bg': '#FFFFFF',
+  '--menu-fg': '#000000',
+  '--menu-hover-bg': '#316AC5',
+  '--menu-hover-fg': '#FFFFFF',
+  '--button-bg': '#F3F1E6',
+  '--button-fg': '#000000',
+  '--button-border': '1px solid #003C74',
+};

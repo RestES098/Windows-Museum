@@ -1,0 +1,28 @@
+import { EraTokens } from '../win1/tokens';
+
+export const win31Tokens: EraTokens = {
+  '--desktop-bg': '#C0C0C0',
+  '--desktop-fg': '#000000',
+  '--font': '"Microsoft Sans Serif", Arial, sans-serif',
+  '--font-size': '11px',
+  '--frame-bg': '#FFFFFF',
+  '--frame-fg': '#000000',
+  '--frame-border': '1px solid #000000',
+  '--radius': '0px',
+  '--shadow': 'none',
+  '--title-active-bg': '#000080',
+  '--title-active-fg': '#FFFFFF',
+  '--title-inactive-bg': '#FFFFFF',
+  '--title-inactive-fg': '#000000',
+  '--taskbar-bg': '#C0C0C0',
+  '--taskbar-fg': '#000000',
+  '--accent': '#000080',
+  '--glass-blur': 'none',
+  '--menu-bg': '#FFFFFF',
+  '--menu-fg': '#000000',
+  '--menu-hover-bg': '#000080',
+  '--menu-hover-fg': '#FFFFFF',
+  '--button-bg': '#C0C0C0',
+  '--button-fg': '#000000',
+  '--button-border': '1px solid #000000',
+};

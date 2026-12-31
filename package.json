@@ -1,0 +1,43 @@
+{
+  "name": "windows-evolution-sim",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Windows Museum · Collector's Edition — An interactive, zero-asset museum of 9 Windows eras (1985–2026) with WebGL2 shaders, procedural Web Audio DSP, shared C:–G: VFS, 14 historical websites, and bilingual EN/FA support.",
+  "author": "Hossein Eslami",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "operating-system",
+    "simulator",
+    "museum",
+    "react",
+    "typescript",
+    "webgl2",
+    "web-audio",
+    "retro-computing",
+    "nostalgia"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

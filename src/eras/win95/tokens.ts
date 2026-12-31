@@ -1,0 +1,28 @@
+import { EraTokens } from '../win1/tokens';
+
+export const win95Tokens: EraTokens = {
+  '--desktop-bg': '#008080',
+  '--desktop-fg': '#FFFFFF',
+  '--font': '"Microsoft Sans Serif", Tahoma, sans-serif',
+  '--font-size': '11px',
+  '--frame-bg': '#C0C0C0',
+  '--frame-fg': '#000000',
+  '--frame-border': '2px solid #808080',
+  '--radius': '0px',
+  '--shadow': 'inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #404040, 2px 2px 0 rgba(0,0,0,0.45)',
+  '--title-active-bg': 'linear-gradient(90deg, #000080, #1084D0)',
+  '--title-active-fg': '#FFFFFF',
+  '--title-inactive-bg': 'linear-gradient(90deg, #808080, #B5B5B5)',
+  '--title-inactive-fg': '#D4D0C8',
+  '--taskbar-bg': '#C0C0C0',
+  '--taskbar-fg': '#000000',
+  '--accent': '#000080',
+  '--glass-blur': 'none',
+  '--menu-bg': '#C0C0C0',
+  '--menu-fg': '#000000',
+  '--menu-hover-bg': '#000080',
+  '--menu-hover-fg': '#FFFFFF',
+  '--button-bg': '#C0C0C0',
+  '--button-fg': '#000000',
+  '--button-border': '1px solid #808080',
+};

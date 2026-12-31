@@ -1,0 +1,28 @@
+export type EraTokens = Record<string, string>;
+
+export const win1Tokens: EraTokens = {
+  '--desktop-bg': '#00AAAA',
+  '--desktop-fg': '#FFFFFF',
+  '--font': '"Fixedsys", "Courier New", monospace',
+  '--font-size': '12px',
+  '--frame-bg': '#FFFFFF',
+  '--frame-fg': '#000000',
+  '--frame-border': '1px solid #000000',
+  '--radius': '0px',
+  '--shadow': 'none',
+  '--title-active-bg': '#0000AA',
+  '--title-active-fg': '#FFFFFF',
+  '--title-inactive-bg': '#FFFFFF',
+  '--title-inactive-fg': '#000000',
+  '--taskbar-bg': '#00AAAA',
+  '--taskbar-fg': '#000000',
+  '--accent': '#0000AA',
+  '--glass-blur': 'none',
+  '--menu-bg': '#FFFFFF',
+  '--menu-fg': '#000000',
+  '--menu-hover-bg': '#0000AA',
+  '--menu-hover-fg': '#FFFFFF',
+  '--button-bg': '#FFFFFF',
+  '--button-fg': '#000000',
+  '--button-border': '1px solid #000000',
+};
