@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { soundEngine } from './audio/soundEngine';
 import { AboutModal } from './components/AboutModal';
 import { AchievementsModal } from './components/AchievementsModal';
@@ -1830,6 +1831,7 @@ const AppInner: React.FC = () => {
 export const App: React.FC = () => (
   <ViewportProvider>
     <AppInner />
+    <Analytics />
   </ViewportProvider>
 );
 
